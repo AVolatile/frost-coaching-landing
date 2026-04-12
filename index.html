@@ -3,415 +3,470 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JackFrost Coaching — Train Smarter. Transform Faster.</title>
-  <meta name="description" content="Premium 1:1 fitness coaching with real programming, feedback, and accountability. Not an app—your coach." />
-  <meta name="theme-color" content="#0e1312" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>JackFrost Coaching | 1:1 Fitness Coaching</title>
+  <meta name="description" content="JackFrost Coaching delivers personalized 1:1 fitness coaching with custom training, nutrition guidance, and weekly accountability." />
+  <meta name="theme-color" content="#091116" />
+  <link rel="icon" href="assets/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script defer src="assets/js/main.js"></script>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav__row">
-        <a href="/" class="brand">
-            <img src="assets/images/logo.png" alt="HealthSync Coaching logo" class="brand__logo" />
-            <span class="brand__name">JackFrost Coaching</span>
-          </a>
-          
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand" aria-label="JackFrost Coaching home">
+        <img src="assets/images/logo.png" alt="JackFrost Coaching logo" class="brand__logo" />
+        <span class="brand__name">JackFrost Coaching</span>
+      </a>
 
-      <nav class="nav__links" id="site-nav" data-collapsed="true" aria-label="Primary">
-        <a href="#services">Programs</a>
-        <a href="#results">Results</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact" class="btn btn--light btn--sm">
-          Book Consult <i data-lucide="arrow-right" aria-hidden="true"></i>
-        </a>
-      </nav>
-
-      <button class="nav__toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle menu">
+      <button class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
         <i data-lucide="menu" aria-hidden="true"></i>
-      </button>      
+      </button>
+
+      <nav class="primary-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#approach">Approach</a>
+        <a href="#coaching">Coaching</a>
+        <a href="#fit">Fit</a>
+        <a href="#plans">Tracks</a>
+        <a href="#faq">FAQ</a>
+        <a href="#apply" class="btn btn--solid btn--sm">Apply Now <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero__bg" aria-hidden="true">
-      <div class="blob blob--cream-a"></div>
-      <div class="blob blob--cream-b"></div>
-      <div class="glow"></div>
-    </div>
-
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <span class="pill"><i data-lucide="sparkles"></i> Premium 1:1 coaching & team challenges</span>
-        <h1 class="hero__title">
-          Train Smarter. <span class="txt-gradient">Transform Faster.</span>
-        </h1>
-        <p class="muted">
-          This is a fitness coaching service. Custom programs, hands-on feedback, and accountability
-          designed around your life—no generic app.
-        </p>
-        <div class="hero__cta">
-          <a href="#contact" class="btn btn--light btn--xl">
-            Book Free Consult <i data-lucide="arrow-right"></i>
-          </a>
-          <a href="#pricing" class="btn btn--ghost btn--xl">View Packages</a>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__wash" aria-hidden="true"></div>
+      <div class="hero__gridline" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow">Remote 1:1 fitness coaching</span>
+          <h1>Build strength, drop body fat, and train with a plan that fits real life.</h1>
+          <p class="hero__lede">JackFrost Coaching combines custom programming, nutrition guidance, and weekly accountability so progress stops depending on guesswork.</p>
+          <div class="hero__actions">
+            <a href="#apply" class="btn btn--solid btn--lg">Apply for Coaching <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <a href="#coaching" class="btn btn--ghost btn--lg">See How It Works</a>
+          </div>
+          <ul class="hero__list" aria-label="Core coaching benefits">
+            <li><i data-lucide="check" aria-hidden="true"></i> Custom training blocks built around your goal, schedule, and equipment</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> Nutrition guidance that supports performance without rigid meal-plan nonsense</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> Weekly coaching feedback so the plan keeps moving with your life</li>
+          </ul>
         </div>
-        <div class="hero__badges">
-          <span><i data-lucide="shield"></i> Cancel anytime</span>
-          <span><i data-lucide="star"></i> 4.9/5 client rating</span>
-        </div>
-      </div>
 
-      <div class="hero__panel">
-        <div class="hero__panel-glow" aria-hidden="true"></div>
-        <div class="panel">
-          <div class="feature-card">
-            <div class="feature-icon"><i data-lucide="dumbbell"></i></div>
-            <div class="feature-body">
-              <div class="feature-title">Periodized blocks</div>
-              <div class="feature-text">Strength & conditioning cycles designed around your calendar.</div>
+        <aside class="hero__stage">
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <div class="logo-orb">
+                <img src="assets/images/logo.png" alt="JackFrost Coaching mark" class="hero-card__logo" />
+              </div>
+              <div>
+                <p class="card-label">The Frost Method</p>
+                <h2>What coaching looks like each week</h2>
+              </div>
+            </div>
+
+            <div class="stage-stack">
+              <article class="stage-item">
+                <div class="stage-item__icon"><i data-lucide="dumbbell" aria-hidden="true"></i></div>
+                <div>
+                  <h3>Training that adapts</h3>
+                  <p>Every block is written for your current level, recovery, and real calendar.</p>
+                </div>
+              </article>
+              <article class="stage-item">
+                <div class="stage-item__icon"><i data-lucide="utensils-crossed" aria-hidden="true"></i></div>
+                <div>
+                  <h3>Nutrition with context</h3>
+                  <p>Targets, habits, and food choices that match fat loss, muscle gain, or recomposition.</p>
+                </div>
+              </article>
+              <article class="stage-item">
+                <div class="stage-item__icon"><i data-lucide="message-circle" aria-hidden="true"></i></div>
+                <div>
+                  <h3>Weekly accountability</h3>
+                  <p>Check-ins, adjustments, and direct feedback so you always know the next move.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="hero-metrics" aria-label="Service highlights">
+              <div>
+                <strong>1:1</strong>
+                <span>coach-led support</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>custom programming</span>
+              </div>
+              <div>
+                <strong>Weekly</strong>
+                <span>review and refinement</span>
+              </div>
             </div>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i data-lucide="heart-pulse"></i></div>
-            <div class="feature-body">
-              <div class="feature-title">Recovery-first</div>
-              <div class="feature-text">Sleep & HRV considerations built into deloads and volume.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="proof-bar" aria-label="Coaching pillars">
+      <div class="container proof-bar__grid">
+        <article>
+          <span>Programming</span>
+          <p>Built around your experience, movement quality, and available equipment.</p>
+        </article>
+        <article>
+          <span>Nutrition</span>
+          <p>Clear guidance that supports body composition goals without taking over your life.</p>
+        </article>
+        <article>
+          <span>Accountability</span>
+          <p>Structured check-ins keep progress visible and the next step obvious.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Why Frost works</p>
+            <h2>A coaching system built to remove the noise and keep the important work moving.</h2>
+          </div>
+          <p class="section-copy">The service is designed for clients who want a premium level of structure without turning training into a second full-time job.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="info-card">
+            <div class="info-card__icon"><i data-lucide="dumbbell" aria-hidden="true"></i></div>
+            <h3>Custom programming</h3>
+            <p>No cookie-cutter PDFs. Your training block is built for your goal, schedule, and ability to recover.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-card__icon"><i data-lucide="target" aria-hidden="true"></i></div>
+            <h3>Outcome-focused nutrition</h3>
+            <p>Fat loss, muscle gain, or performance nutrition is set up with targets you can actually stick to.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-card__icon"><i data-lucide="calendar-days" aria-hidden="true"></i></div>
+            <h3>Weekly adjustment loop</h3>
+            <p>Progress is reviewed consistently so training, nutrition, and recovery stay aligned instead of drifting.</p>
+          </article>
+        </div>
+
+        <div class="weekly-layout">
+          <div class="weekly-copy">
+            <p class="section-kicker">Inside the coaching loop</p>
+            <h2>The plan stays live, not static.</h2>
+            <p class="section-copy">Coaching works best when it reflects what is happening in real time. Frost is built around a repeatable process that keeps you moving forward without constant guesswork.</p>
+            <div class="weekly-points">
+              <div class="weekly-point">
+                <strong>1. Audit where you are now</strong>
+                <p>Training history, current routine, recovery, schedule, equipment, and goal timeline are reviewed up front.</p>
+              </div>
+              <div class="weekly-point">
+                <strong>2. Build the right starting block</strong>
+                <p>You get a clear plan for training, nutrition, and the habits that will actually drive progress.</p>
+              </div>
+              <div class="weekly-point">
+                <strong>3. Review and adjust weekly</strong>
+                <p>Check-ins highlight what is working, what needs to change, and what to emphasize next.</p>
+              </div>
             </div>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i data-lucide="trophy"></i></div>
-            <div class="feature-body">
-              <div class="feature-title">Accountability</div>
-              <div class="feature-text">Weekly check-ins, habit tracking, and team challenges.</div>
+
+          <div class="weekly-card">
+            <div class="weekly-card__header">
+              <span>Typical coaching week</span>
+              <p>Simple structure. Clear next actions.</p>
+            </div>
+            <div class="weekly-card__list">
+              <div class="weekly-line">
+                <span>Monday</span>
+                <p>Training block and priorities stay anchored to the bigger goal.</p>
+              </div>
+              <div class="weekly-line">
+                <span>Midweek</span>
+                <p>Technique or execution feedback keeps quality high and wasted reps low.</p>
+              </div>
+              <div class="weekly-line">
+                <span>Check-in</span>
+                <p>Body composition, performance, recovery, and adherence are reviewed together.</p>
+              </div>
+              <div class="weekly-line">
+                <span>Adjust</span>
+                <p>The next week is refined so your plan keeps matching your reality.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <span class="hero__bottomcut" aria-hidden="true"></span>
-  </section>
+    <section class="section section--tint" id="coaching">
+      <div class="container">
+        <div class="section-heading section-heading--stacked">
+          <p class="section-kicker">How it works</p>
+          <h2>From application to results, the process stays direct.</h2>
+          <p class="section-copy">No bloated onboarding, no endless back-and-forth, and no generic app experience pretending to be coaching.</p>
+        </div>
 
-  <section class="stats">
-    <div class="stats__bg" aria-hidden="true"></div>
-    <div class="container stats__grid">
-      <div class="kpi">
-        <div class="kpi__num">+400</div>
-        <div class="kpi__label">Active clients coached</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi__num">8.7x</div>
-        <div class="kpi__label">Avg. adherence vs DIY plans</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi__num">96%</div>
-        <div class="kpi__label">3-month retention</div>
-      </div>
-    </div>
-  </section>
+        <div class="process-grid">
+          <article class="process-card">
+            <span class="process-card__number">01</span>
+            <h3>Apply</h3>
+            <p>Share your goal, training background, current roadblocks, and the kind of support you need.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__number">02</span>
+            <h3>Assess</h3>
+            <p>Your application is reviewed to determine fit, readiness, and the right coaching track.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__number">03</span>
+            <h3>Build</h3>
+            <p>Your initial training and nutrition strategy is built around your starting point and timeline.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__number">04</span>
+            <h3>Coach</h3>
+            <p>Weekly review, consistent accountability, and ongoing refinement keep the plan progressing.</p>
+          </article>
+        </div>
 
-  <section class="stripes">
-    <div class="stripe">
-      <div class="container stripe__row">
-        <span class="stripe__icon"><i data-lucide="sparkles"></i></span>
-        <span class="stripe__title">Adaptive Coaching</span>
-        <span class="stripe__rule"></span>
-        <span class="stripe__text">Your plan evolves with your progress, not just your checkboxes.</span>
+        <div class="goals-grid" aria-label="Common coaching goals">
+          <article class="goal-card">
+            <h3>Body fat loss</h3>
+            <p>Drop weight with a plan that protects strength, muscle, and day-to-day energy.</p>
+          </article>
+          <article class="goal-card">
+            <h3>Muscle building</h3>
+            <p>Add size with progressive programming, higher-quality recovery, and nutrition that supports growth.</p>
+          </article>
+          <article class="goal-card">
+            <h3>Strength progress</h3>
+            <p>Push numbers up with more structure, better execution, and smarter fatigue management.</p>
+          </article>
+          <article class="goal-card">
+            <h3>Consistency</h3>
+            <p>Stop starting over. Build a routine that works with travel, stress, and a full schedule.</p>
+          </article>
+        </div>
       </div>
-    </div>
-    <div class="stripe stripe--ink">
-      <div class="container stripe__row">
-        <span class="stripe__icon"><i data-lucide="heart-pulse"></i></span>
-        <span class="stripe__title">Recovery-First</span>
-        <span class="stripe__rule"></span>
-        <span class="stripe__text">Sleep & HRV cues shape weekly volume and intensity.</span>
-      </div>
-    </div>
-    <div class="stripe">
-      <div class="container stripe__row">
-        <span class="stripe__icon"><i data-lucide="trophy"></i></span>
-        <span class="stripe__title">Compete & Win</span>
-        <span class="stripe__rule"></span>
-        <span class="stripe__text">Team challenges + leaderboards to keep it fun—and fierce.</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="services" class="services">
-    <div class="container">
-      <div class="section-head">
-        <h2>Coaching programs that meet you where you are</h2>
-        <a href="#contact" class="btn btn--ghost btn--sm">Book consult</a>
-      </div>
+    <section class="section" id="fit">
+      <div class="container fit-grid">
+        <article class="fit-card fit-card--positive">
+          <p class="section-kicker">Best fit</p>
+          <h2>This is for you if you want real coaching.</h2>
+          <ul class="fit-list">
+            <li><i data-lucide="check" aria-hidden="true"></i> You want a personalized plan instead of another generic challenge</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> You are ready to train consistently and follow through on weekly actions</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> You want someone to adjust the plan when life, recovery, or progress changes</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> You value structure, accountability, and straightforward feedback</li>
+          </ul>
+        </article>
 
-      <div class="services__grid">
-        <div class="tile tile--visual">
-          <div class="tile__glow" aria-hidden="true"></div>
-          <div class="tile__media" aria-label="Program preview"></div>
-          <p class="muted sm">
-            One-to-one coaching backed by proven methodology. We pair structured strength blocks with
-            recovery-savvy adjustments and weekly accountability.
+        <article class="fit-card fit-card--muted">
+          <p class="section-kicker">Not the right fit</p>
+          <h2>This probably is not for you if you want shortcuts.</h2>
+          <ul class="fit-list fit-list--muted">
+            <li><i data-lucide="check" aria-hidden="true"></i> You are looking for a one-size-fits-all meal plan and instant results</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> You want to ignore the plan and only check in when motivation is high</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> You are shopping for the cheapest option instead of the right level of support</li>
+            <li><i data-lucide="check" aria-hidden="true"></i> You do not want honest feedback about training, recovery, or adherence</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="plans">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Support tracks</p>
+            <h2>Choose the level of support that matches your goal and your pace.</h2>
+          </div>
+          <p class="section-copy">If you are unsure, apply anyway. The right recommendation can be made after reviewing your goals and current situation.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <p class="plan-card__label">Jumpstart</p>
+            <h3>Best for a strong reset and a clear first block.</h3>
+            <ul class="plan-list">
+              <li><i data-lucide="check" aria-hidden="true"></i> Strategy call and goal audit</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Custom training block</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Nutrition targets and habit priorities</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Best if you need direction more than ongoing support</li>
+            </ul>
+            <a href="#apply" class="btn btn--ghost btn--block" data-plan-select="Jumpstart">Request Jumpstart</a>
+          </article>
+
+          <article class="plan-card plan-card--featured">
+            <div class="plan-card__badge">Signature offer</div>
+            <p class="plan-card__label">1:1 Coaching</p>
+            <h3>Best for clients who want weekly accountability and ongoing refinement.</h3>
+            <ul class="plan-list">
+              <li><i data-lucide="check" aria-hidden="true"></i> Personalized programming</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Weekly check-ins and adjustments</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Nutrition guidance and habit coaching</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Form review and execution feedback</li>
+            </ul>
+            <a href="#apply" class="btn btn--solid btn--block" data-plan-select="1:1 Coaching">Apply for 1:1</a>
+          </article>
+
+          <article class="plan-card">
+            <p class="plan-card__label">High-Touch</p>
+            <h3>Best for aggressive timelines, complex schedules, or advanced support needs.</h3>
+            <ul class="plan-list">
+              <li><i data-lucide="check" aria-hidden="true"></i> Higher-frequency feedback</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Deeper support around recovery and decision-making</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Extra structure for travel, events, or demanding work weeks</li>
+              <li><i data-lucide="check" aria-hidden="true"></i> Best if you want the highest level of coaching involvement</li>
+            </ul>
+            <a href="#apply" class="btn btn--ghost btn--block" data-plan-select="High-Touch">Apply for High-Touch</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-copy">
+          <p class="section-kicker">FAQ</p>
+          <h2>Questions people usually ask before they apply.</h2>
+          <p class="section-copy">If your question is not covered here, send it through the application and it can be handled there.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need to be advanced before starting? <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+            <p>No. Coaching can be built for beginners, people returning to training, or more advanced lifters who need tighter structure.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can this work if I train at home or travel a lot? <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+            <p>Yes. Your plan is written around the equipment you have access to and can be adjusted when your environment changes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you provide meal plans? <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+            <p>The coaching focuses on practical nutrition guidance, targets, and habits rather than handing you a rigid sheet of meals you will not follow.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I know which coaching track is right for me? <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+            <p>You can choose a preferred track in the application. If a different level of support makes more sense, that can be recommended after review.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens after I apply? <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+            <p>Your application is reviewed, the right next step is recommended, and onboarding starts once there is a confirmed fit.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--accent" id="apply">
+      <div class="container apply-grid">
+        <aside class="apply-aside">
+          <p class="section-kicker">Apply for coaching</p>
+          <h2>Tell Frost where you are now and where you want to go.</h2>
+          <p class="section-copy">The application makes it easier to see your goals, spot the right support level, and decide whether the fit is strong on both sides.</p>
+          <div class="aside-stack">
+            <article>
+              <strong>What to expect</strong>
+              <p>A direct review of your goal, training background, current bottlenecks, and preferred coaching track.</p>
+            </article>
+            <article>
+              <strong>What helps most</strong>
+              <p>Be specific about your schedule, injuries, training history, and what you have tried already.</p>
+            </article>
+            <article>
+              <strong>Privacy</strong>
+              <p>Your information is used only to review and respond about coaching.</p>
+            </article>
+          </div>
+        </aside>
+
+        <form class="application-form" id="apply-form" name="coaching-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
+          <input type="hidden" name="form-name" value="coaching-application" />
+          <p class="sr-only">
+            <label>Do not fill this out if you are human <input name="bot-field" /></label>
           </p>
-        </div>
 
-        <article class="card">
-          <div class="card__icon"><i data-lucide="dumbbell"></i></div>
-          <h3 class="card__title">Foundation Build</h3>
-          <p class="muted sm">Perfect for beginners or anyone returning to the gym—build form, consistency, and base strength.</p>
-          <ul class="checklist">
-            <li><i data-lucide="check"></i> Technique coaching</li>
-            <li><i data-lucide="check"></i> 3x-4x/Week</li>
-            <li><i data-lucide="check"></i> Mobility + core</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card__icon"><i data-lucide="sparkles"></i></div>
-          <h3 class="card__title">Lean & Strong</h3>
-          <p class="muted sm">Recomp or cutting phases with smart nutrition guidance aligned to your training.</p>
-          <ul class="checklist">
-            <li><i data-lucide="check"></i> Macro guidance</li>
-            <li><i data-lucide="check"></i> Progress photos</li>
-            <li><i data-lucide="check"></i> Weekly check-ins</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card__icon"><i data-lucide="trophy"></i></div>
-          <h3 class="card__title">Peak Performance</h3>
-          <p class="muted sm">Intermediate/advanced lifters peaking for an event or PR cycle with precise periodization.</p>
-          <ul class="checklist">
-            <li><i data-lucide="check"></i> 4x-6x/Week</li>
-            <li><i data-lucide="check"></i> Intensity cycling</li>
-            <li><i data-lucide="check"></i> Deload strategy</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <div class="card__icon"><i data-lucide="heart-pulse"></i></div>
-          <h3 class="card__title">Recover & Return</h3>
-          <p class="muted sm">Injury-aware training to rebuild capacity safely with coordinated progressions.</p>
-          <ul class="checklist">
-            <li><i data-lucide="check"></i> PT-friendly</li>
-            <li><i data-lucide="check"></i> RPE-based</li>
-            <li><i data-lucide="check"></i> Low-impact options</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="results" class="results">
-    <div class="results__bg" aria-hidden="true"></div>
-    <div class="container">
-      <div class="section-head">
-        <h2>Real clients. Real results.</h2>
-        <a href="#contact" class="btn btn--ghost btn--sm">Start your story</a>
-      </div>
-
-      <div class="results__grid">
-        <article class="tcard">
-          <div class="stars" aria-label="5 stars">
-            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          <div class="form-grid">
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="full-name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone or Instagram</label>
+              <input id="phone" name="phone" type="text" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="goal">Primary goal</label>
+              <input id="goal" name="primary-goal" type="text" placeholder="Fat loss, muscle gain, strength, consistency" required />
+            </div>
+            <div class="field">
+              <label for="experience">Training age</label>
+              <select id="experience" name="training-age" required>
+                <option value="">Select one</option>
+                <option>New to structured training</option>
+                <option>1-2 years</option>
+                <option>3-5 years</option>
+                <option>5+ years</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="plan-select">Preferred coaching track</label>
+              <select id="plan-select" name="coaching-track" required>
+                <option value="">Select one</option>
+                <option>Jumpstart</option>
+                <option>1:1 Coaching</option>
+                <option>High-Touch</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="message">Tell Frost about your current situation</label>
+              <textarea id="message" name="message" rows="6" placeholder="Share your current routine, biggest challenge, schedule, injuries, and what you want this coaching to help fix." required></textarea>
+            </div>
           </div>
-          <p>“I stalled for months on my own. With coaching I added 40 lbs to my squat in 10 weeks and finally leaner.”</p>
-          <div class="tcard__name">— Jordan</div>
-        </article>
-        <article class="tcard">
-          <div class="stars" aria-label="5 stars">
-            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-          </div>
-          <p>“The accountability and adjustments were game-changing. I didn’t burn out for once.”</p>
-          <div class="tcard__name">— Maya</div>
-        </article>
-        <article class="tcard">
-          <div class="stars" aria-label="5 stars">
-            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-          </div>
-          <p>“Programming synced with my travel schedule. PRs without wrecking recovery—wild.”</p>
-          <div class="tcard__name">— Chris</div>
-        </article>
+
+          <button type="submit" class="btn btn--solid btn--block btn--lg" id="submit-button">Submit Application <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          <p class="form-note">Applications are reviewed to make sure the level of support matches the goal and workload.</p>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section id="pricing" class="pricing">
-    <div class="container">
-      <div class="center">
-        <h2>Coaching packages</h2>
-        <p class="muted">Built for real life. Cancel anytime.</p>
-        <div class="toggle" role="tablist" aria-label="Billing period">
-          <button id="toggle-monthly" role="tab" aria-selected="false" class="toggle__btn">Monthly</button>
-          <button id="toggle-yearly" role="tab" aria-selected="true" class="toggle__btn is-active">
-            Yearly <span class="chip">Save</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- On mobile, these cards become a horizontal snap carousel -->
-      <div class="pricing__grid snaps" aria-live="polite">
-        <article class="pcard" data-plan="starter">
-          <div class="pcard__label">Starter</div>
-          <div class="pcard__price">
-            <span class="pcard__num" data-monthly="0" data-yearly="0">$0</span>
-            <span class="pcard__period" data-period="/mo (billed yearly)">/mo (billed yearly)</span>
-          </div>
-          <ul class="checklist">
-            <li><i data-lucide="check"></i> Kickoff consult</li>
-            <li><i data-lucide="check"></i> 1 custom block</li>
-            <li><i data-lucide="check"></i> Community access</li>
-          </ul>
-          <a href="#contact" class="btn btn--ink btn--block">Get Started <i data-lucide="arrow-right"></i></a>
-        </article>
-
-        <article class="pcard pcard--highlight" data-plan="pro">
-          <div class="pcard__tag">Most Popular</div>
-          <div class="pcard__label">Pro</div>
-          <div class="pcard__price">
-            <span class="pcard__num" data-monthly="79" data-yearly="69">$69</span>
-            <span class="pcard__period" data-period="/mo (billed yearly)">/mo (billed yearly)</span>
-          </div>
-          <ul class="checklist">
-            <li><i data-lucide="check"></i> Weekly check-ins</li>
-            <li><i data-lucide="check"></i> Unlimited plan tweaks</li>
-            <li><i data-lucide="check"></i> Form feedback</li>
-            <li><i data-lucide="check"></i> Macro guidance</li>
-          </ul>
-          <a href="#contact" class="btn btn--ink btn--block">Choose Pro <i data-lucide="arrow-right"></i></a>
-        </article>
-
-        <article class="pcard" data-plan="elite">
-          <div class="pcard__label">Elite</div>
-          <div class="pcard__price">
-            <span class="pcard__num" data-monthly="199" data-yearly="179">$179</span>
-            <span class="pcard__period" data-period="/mo (billed yearly)">/mo (billed yearly)</span>
-          </div>
-          <ul class="checklist">
-            <li><i data-lucide="check"></i> Coach DM access</li>
-            <li><i data-lucide="check"></i> Competition prep blocks</li>
-            <li><i data-lucide="check"></i> Priority review</li>
-          </ul>
-          <a href="#contact" class="btn btn--ink btn--block">Go Elite <i data-lucide="arrow-right"></i></a>
-        </article>
-      </div>
-
-      <p class="pricing__foot">
-        <i data-lucide="credit-card"></i> Easy checkout • Cancel anytime • No hidden fees
-      </p>
-    </div>
-  </section>
-
-  <section id="faq" class="faq">
-    <div class="container">
-      <h2 class="center">FAQ</h2>
-      <div class="faq__list">
-        <details class="faq__item">
-          <summary>Is this an app? <i data-lucide="chevron-down" class="chev"></i></summary>
-          <p>No—this is a hands-on coaching service. We use simple tools to communicate, but the value is in real programming, feedback, and accountability.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Do I need a gym membership? <i data-lucide="chevron-down" class="chev"></i></summary>
-          <p>No. We can design home or hotel-friendly programs, and adapt to whatever equipment you have.</p>
-        </details>
-        <details class="faq__item">
-          <summary>Will you write my nutrition plan? <i data-lucide="chevron-down" class="chev"></i></summary>
-          <p>We provide macro guidance and habits to match your training blocks. For medical diets, we’ll coordinate with your clinician.</p>
-        </details>
-        <details class="faq__item">
-          <summary>What happens after the consult? <i data-lucide="chevron-down" class="chev"></i></summary>
-          <p>You’ll receive a recommended program track and schedule. If it’s a fit, we onboard you with your first block and weekly check-ins.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="transform__bg" aria-hidden="true"></div>
-    <div class="container contact__grid">
-      <div class="contact__card">
-        <div class="muted sm">Prefer to reach out directly?</div>
-        <ul class="contact__list">
-          <li><i data-lucide="phone-call"></i> (401) 555-0123</li>
-          <li><i data-lucide="mail"></i> coach@yourdomain.com</li>
-          <li><i data-lucide="map-pin"></i> Rhode Island • Remote/Hybrid</li>
-        </ul>
-        <div class="disclaimer">
-          Your info is private and never sold. By submitting, you agree to be contacted regarding coaching.
-        </div>
-      </div>
-
-      <form id="contact-form" class="form" novalidate>
-        <div class="field">
-          <label for="name">Full Name <span class="req">*</span></label>
-          <input id="name" name="name" required />
-        </div>
-        <div class="field">
-          <label for="email">Email <span class="req">*</span></label>
-          <input id="email" name="email" type="email" required />
-        </div>
-        <div class="field">
-          <label for="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" />
-        </div>
-        <div class="field">
-          <label for="goal">Primary Goal</label>
-          <input id="goal" name="goal" placeholder="Fat loss, strength, recomp, event prep…" />
-        </div>
-        <div class="field field--full">
-          <label for="message">Tell me a bit about you</label>
-          <textarea id="message" name="message" rows="6" placeholder="Training history, injuries, schedule, equipment…"></textarea>
-        </div>
-
-        <button class="btn btn--light btn--xl" id="contact-submit">
-          Request Consult <i data-lucide="arrow-right"></i>
-        </button>
-        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer__grid">
+  <footer class="site-footer">
+    <div class="container footer-grid">
       <div>
-        <div class="brand brand--sm">
-            <img src="assets/images/logo.png" alt="JackFrost Coaching logo" class="brand__logo" />
-            <span class="brand__name">JackFrost Coaching</span>
-          </div>
-        <p class="muted sm">Personalized coaching that adapts around your life. No fluff—just progress.</p>
+        <a href="#top" class="brand brand--footer">
+          <img src="assets/images/logo.png" alt="JackFrost Coaching logo" class="brand__logo" />
+          <span class="brand__name">JackFrost Coaching</span>
+        </a>
+        <p class="footer-copy">Coach-led programming, nutrition guidance, and accountability built for real-life consistency.</p>
       </div>
-      <div>
-        <div class="foot__title">Explore</div>
-        <ul class="foot__links">
-          <li><a href="#services">Programs</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="foot__title">Contact</div>
-        <ul class="foot__links">
-          <li><i data-lucide="phone-call"></i> (401) 555-0123</li>
-          <li><i data-lucide="mail"></i> coach@yourdomain.com</li>
-          <li><i data-lucide="map-pin"></i> Rhode Island • Remote/Hybrid</li>
-        </ul>
-      </div>
-      <div>
-        <div class="foot__title">Policies</div>
-        <ul class="foot__links">
-          <li>Privacy</li>
-          <li>Terms</li>
-          <li>Disclaimer</li>
-        </ul>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#approach">Approach</a>
+        <a href="#coaching">Coaching</a>
+        <a href="#plans">Tracks</a>
+        <a href="#apply">Apply</a>
+      </nav>
+      <div class="footer-meta">
+        <p>Remote coaching</p>
+        <p>Application-based onboarding</p>
       </div>
     </div>
-    <div class="footer__bar">
-      © <span id="year"></span> JackFrost Coaching. Volatile | Solutions All rights reserved.
-    </div>
+    <div class="footer-bar">© <span id="year"></span> JackFrost Coaching. All rights reserved.</div>
   </footer>
 </body>
 </html>

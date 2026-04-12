@@ -1,203 +1,131 @@
-// assets/js/main.js
 document.addEventListener('DOMContentLoaded', () => {
-    /* =========================
-       Icons
-    ========================== */
-    if (window.lucide && lucide.createIcons) lucide.createIcons();
-  
-    /* =========================
-       Element refs
-    ========================== */
-    const header = document.querySelector('.nav');
-    const toggle = document.getElementById('nav-toggle');
-    const nav = document.getElementById('site-nav');
-  
-    /* =========================
-       Helpers
-    ========================== */
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const getOffset = () => {
-      const h = document.querySelector('.nav')?.offsetHeight || 0;
-      return h + 8; // small cushion so content doesn't hide under the bar
-    };
-  
-    const setToggleIcon = (open) => {
-      if (!toggle) return;
-      // Ensure there's an icon element to switch
-      let icon = toggle.querySelector('[data-lucide]');
-      if (!icon) {
-        icon = document.createElement('i');
-        icon.setAttribute('aria-hidden', 'true');
-        toggle.appendChild(icon);
+  if (window.lucide?.createIcons) {
+    window.lucide.createIcons();
+  }
+
+  const header = document.querySelector('.site-header');
+  const nav = document.getElementById('site-nav');
+  const toggle = document.getElementById('nav-toggle');
+  const navLinks = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')) : [];
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+  const form = document.getElementById('apply-form');
+  const planSelect = document.getElementById('plan-select');
+  const planButtons = Array.from(document.querySelectorAll('[data-plan-select]'));
+  const status = document.getElementById('form-status');
+  const submitButton = document.getElementById('submit-button');
+  const year = document.getElementById('year');
+
+  const setMenuState = (open) => {
+    if (!header || !toggle) return;
+    header.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+
+    const iconName = open ? 'x' : 'menu';
+    const iconHolder = toggle.querySelector('[data-lucide]');
+    if (iconHolder) {
+      iconHolder.setAttribute('data-lucide', iconName);
+      if (window.lucide?.createIcons) {
+        window.lucide.createIcons();
       }
-      icon.setAttribute('data-lucide', open ? 'x' : 'menu');
-      if (window.lucide && lucide.createIcons) lucide.createIcons();
-    };
-  
-    const openMenu = () => {
-      header?.classList.add('is-open');
-      nav?.setAttribute('data-collapsed', 'false');
-      toggle?.setAttribute('aria-expanded', 'true');
-      setToggleIcon(true);
-      // lock scroll
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.touchAction = 'none';
-    };
-  
-    const closeMenu = () => {
-      header?.classList.remove('is-open');
-      nav?.setAttribute('data-collapsed', 'true');
-      toggle?.setAttribute('aria-expanded', 'false');
-      setToggleIcon(false);
-      // unlock scroll
-      document.documentElement.style.overflow = '';
-      document.body.style.touchAction = '';
-    };
-  
-    const smoothScrollTo = (targetEl) => {
-      const top = targetEl.getBoundingClientRect().top + window.scrollY - getOffset();
-      window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
-  
-      // Accessibility: move focus after scroll
-      setTimeout(() => {
-        targetEl.setAttribute('tabindex', '-1');
-        targetEl.focus({ preventScroll: true });
-        targetEl.addEventListener('blur', () => targetEl.removeAttribute('tabindex'), { once: true });
-      }, prefersReduced ? 0 : 400);
-    };
-  
-    /* =========================
-       Mobile nav toggle
-    ========================== */
-    if (toggle && nav) {
-      // Normalize starting icon to "menu"
-      setToggleIcon(false);
-  
-      toggle.addEventListener('click', () => {
-        const isOpen = header?.classList.contains('is-open');
-        isOpen ? closeMenu() : openMenu();
-      });
-  
-      // Close on backdrop click (clicks outside nav list & toggle)
-      document.addEventListener('click', (e) => {
-        if (!header?.classList.contains('is-open')) return;
-        const withinNav = e.target === nav || nav?.contains(e.target);
-        const withinToggle = e.target === toggle || toggle?.contains(e.target);
-        if (!withinNav && !withinToggle) closeMenu();
-      });
-  
-      // Close on Esc
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && header?.classList.contains('is-open')) closeMenu();
-      });
-  
-      // Reset state when resizing to desktop
-      const mq = window.matchMedia('(min-width: 768px)');
-      const handleMQ = () => { if (mq.matches) closeMenu(); };
-      mq.addEventListener ? mq.addEventListener('change', handleMQ) : mq.addListener(handleMQ);
     }
-  
-    /* =========================
-       Smooth in-page scrolling for ALL hash links
-    ========================== */
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', (e) => {
-        const hash = a.getAttribute('href');
-        if (!hash || hash === '#') return; // ignore placeholders
-        const id = hash.slice(1);
-        const target = document.getElementById(id);
-        if (!target) return; // let default if not found
-  
-        e.preventDefault();
-  
-        // If the mobile menu is open, close it first
-        if (header?.classList.contains('is-open')) closeMenu();
-  
-        // Update URL hash without jump
-        if (history.pushState) history.pushState(null, '', hash);
-        smoothScrollTo(target);
-      });
+  };
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = !header.classList.contains('is-open');
+      setMenuState(open);
     });
-  
-    /* =========================
-       Scroll Spy (highlight active menu item)
-    ========================== */
-    const linksById = new Map(
-      Array.from(document.querySelectorAll('.nav__links a[href^="#"]'))
-        .map(a => [a.getAttribute('href')?.slice(1), a])
-    );
-    const sections = Array.from(document.querySelectorAll('section[id]'));
-  
-    const updateActiveLink = () => {
-      const y = window.scrollY + getOffset() + 1;
-      let current = null;
-      for (const s of sections) {
-        if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) { current = s.id; break; }
+
+    document.addEventListener('click', (event) => {
+      if (!header?.classList.contains('is-open')) return;
+      if (header.contains(event.target)) return;
+      setMenuState(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setMenuState(false);
       }
-      linksById.forEach((a, id) => a?.classList.toggle('is-active', id === current));
-    };
-    updateActiveLink();
-    document.addEventListener('scroll', updateActiveLink, { passive: true });
-  
-    /* =========================
-       Pricing toggle
-    ========================== */
-    const monthlyBtn = document.getElementById('toggle-monthly');
-    const yearlyBtn = document.getElementById('toggle-yearly');
-  
-    const updatePrices = (mode /* 'monthly' | 'yearly' */) => {
-      document.querySelectorAll('.pcard__num').forEach(el => {
-        const price = el.dataset[mode];
-        if (price !== undefined) el.textContent = price === '0' ? '$0' : `$${price}`;
-      });
-      document.querySelectorAll('.pcard__period').forEach(el => {
-        el.textContent = mode === 'yearly' ? '/mo (billed yearly)' : '/mo';
-      });
-  
-      if (mode === 'yearly') {
-        yearlyBtn?.classList.add('is-active');
-        yearlyBtn?.setAttribute('aria-selected', 'true');
-        monthlyBtn?.classList.remove('is-active');
-        monthlyBtn?.setAttribute('aria-selected', 'false');
-      } else {
-        monthlyBtn?.classList.add('is-active');
-        monthlyBtn?.setAttribute('aria-selected', 'true');
-        yearlyBtn?.classList.remove('is-active');
-        yearlyBtn?.setAttribute('aria-selected', 'false');
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    const desktopMedia = window.matchMedia('(min-width: 841px)');
+    const syncMenuState = () => {
+      if (desktopMedia.matches) {
+        setMenuState(false);
       }
     };
-  
-    if (monthlyBtn && yearlyBtn) {
-      monthlyBtn.addEventListener('click', () => updatePrices('monthly'));
-      yearlyBtn.addEventListener('click', () => updatePrices('yearly'));
-      updatePrices('yearly'); // default
+
+    if (desktopMedia.addEventListener) {
+      desktopMedia.addEventListener('change', syncMenuState);
+    } else {
+      desktopMedia.addListener(syncMenuState);
     }
-  
-    /* =========================
-       Contact form (mock submit)
-    ========================== */
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('form-status');
-    const submitBtn = document.getElementById('contact-submit');
-  
-    if (form && status && submitBtn) {
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        status.textContent = 'Sending…';
-        submitBtn.disabled = true;
-  
-        setTimeout(() => {
-          status.textContent = 'Thanks! I’ll reach out shortly.';
-          submitBtn.disabled = false;
-          form.reset();
-        }, 800);
-      });
+  }
+
+  const setActiveLink = () => {
+    if (!navLinks.length || !sections.length) return;
+    const offset = (header?.offsetHeight || 0) + 18;
+    let activeId = sections[0].id;
+
+    sections.forEach((section) => {
+      if (window.scrollY + offset >= section.offsetTop) {
+        activeId = section.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      const matches = link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('is-active', matches);
+    });
+  };
+
+  setActiveLink();
+  document.addEventListener('scroll', setActiveLink, { passive: true });
+
+  const applySelectedPlan = (plan) => {
+    if (!planSelect || !plan) return;
+    const option = Array.from(planSelect.options).find((item) => item.value === plan || item.text === plan);
+    if (option) {
+      planSelect.value = option.value;
     }
-  
-    /* =========================
-       Year in footer
-    ========================== */
-    const year = document.getElementById('year');
-    if (year) year.textContent = new Date().getFullYear();
+  };
+
+  planButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      applySelectedPlan(button.getAttribute('data-plan-select'));
+    });
   });
-  
+
+  const params = new URLSearchParams(window.location.search);
+  const planParam = params.get('plan');
+  if (planParam) {
+    applySelectedPlan(planParam);
+  }
+
+  if (form && submitButton) {
+    form.addEventListener('submit', (event) => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        if (status) {
+          status.textContent = 'Please complete the required fields before submitting.';
+        }
+        form.reportValidity();
+        return;
+      }
+
+      if (status) {
+        status.textContent = 'Submitting application...';
+      }
+      submitButton.disabled = true;
+    });
+  }
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+});
